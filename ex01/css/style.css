@@ -1,0 +1,66 @@
+:root {
+  --khung-rong: 640px;
+  --nen-khung: #FFFDE7;
+  --vien-khung: #9E9E9E;
+  --chu-tieu-de: #D40000;
+  --nen-tieu-de: #FFD9E6;
+  --mau-xanh: #0033CC;
+  --mau-do: #D40000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #f5f5f5;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.khung-tho {
+  width: var(--khung-rong);
+  max-width: 100%;
+  background-color: var(--nen-khung);
+  border: 1px solid var(--vien-khung);
+  padding: 24px;
+  text-align: center;
+}
+
+.khung-tho h1 {
+  color: var(--chu-tieu-de);
+  background-color: var(--nen-tieu-de);
+  font-size: 26px;
+  font-weight: bold;
+  text-align: center;
+  padding: 6px 0;
+  margin: 0 0 20px;
+}
+
+.khung-tho p {
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+  font-size: 16px;
+}
+
+.kho-xanh {
+  color: var(--mau-xanh);
+}
+
+.kho-do {
+  color: var(--mau-do);
+}
+
+.khung-tho hr {
+  width: 55%;
+  height: 2px;
+  background-color: var(--mau-xanh);
+  border: none;
+  margin: 16px auto;
+}
