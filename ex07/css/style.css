@@ -1,0 +1,93 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: #F4F4F4;
+    font-family: Arial, Helvetica, sans-serif;
+    padding: 24px 16px;
+    color: #222222;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.khung-km {
+    max-width: 860px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+header {
+    background-color: #C8102E;
+    color: #FFFFFF;
+    padding: 14px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.dai-phu {
+    background-color: #FBE3E8;
+    color: #C8102E;
+    font-weight: 700;
+    padding: 7px;
+    text-align: center;
+    font-size: 15px;
+}
+
+.than-trang {
+    display: grid;
+    grid-template-columns: 1fr 1px 1fr;
+    gap: 20px;
+    padding: 24px;
+}
+
+.vach-ngan {
+    background-color: #E0E0E0;
+    width: 1px;
+    height: 100%;
+}
+
+.anh-sp {
+    float: right;
+    width: 155px;
+    height: auto;
+    margin: 0 0 10px 14px;
+}
+
+.muc-noi-dung {
+    margin-bottom: 18px;
+}
+
+.muc-noi-dung h2 {
+    color: #C8102E;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.muc-noi-dung h2::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border: 1.5px solid #C8102E;
+    flex-shrink: 0;
+}
+
+.muc-noi-dung ul {
+    padding-left: 18px;
+}
+
+.muc-noi-dung li {
+    margin-bottom: 6px;
+}
