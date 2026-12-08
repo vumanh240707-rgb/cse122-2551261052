@@ -1,0 +1,135 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F4F6F9;
+    color: #222222;
+    font-size: 13px;
+    line-height: 1.5;
+    padding: 16px;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    background-color: #FFFFFF;
+    border: 1px solid #DCE3EC;
+}
+
+.page-header {
+    padding: 16px 20px;
+    border-bottom: 2px solid #1668C1;
+    background-color: #FFFFFF;
+}
+
+.page-header h1 {
+    color: #1668C1;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.layout {
+    display: grid;
+    grid-template-columns: 210px 1fr;
+}
+
+.sidebar {
+    background-color: #F0F4F8;
+    border-right: 1px solid #DCE3EC;
+    padding: 16px 14px;
+}
+
+.sidebar-title {
+    font-size: 11px;
+    font-weight: bold;
+    color: #6B7C93;
+    margin-bottom: 10px;
+    letter-spacing: 0.5px;
+}
+
+.sidebar ul {
+    list-style: none;
+}
+
+.sidebar li {
+    margin-bottom: 8px;
+}
+
+.sidebar a {
+    text-decoration: none;
+    color: #1668C1;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.sidebar a:hover {
+    text-decoration: underline;
+}
+
+.content {
+    padding: 16px 20px;
+}
+
+.category {
+    margin-bottom: 22px;
+}
+
+.category-header {
+    background-color: #1668C1;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: bold;
+    padding: 7px 12px;
+    border-radius: 3px;
+    margin-bottom: 12px;
+}
+
+.post {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #DCE3EC;
+}
+
+.post-text h3 {
+    color: #1668C1;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 6px;
+}
+
+.post-text p {
+    color: #333333;
+}
+
+.post img {
+    width: 140px;
+    height: auto;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.back-top {
+    text-align: right;
+    margin-top: 8px;
+}
+
+.back-top a {
+    color: #1668C1;
+    font-size: 12px;
+    text-decoration: none;
+}
+
+.back-top a:hover {
+    text-decoration: underline;
+}
