@@ -1,0 +1,127 @@
+:root {
+    --bg-page: #fff7ed;
+    --bg-form: #ffffff;
+    --border-form: #fed7aa;
+    --color-ok: #16a34a;
+    --color-err: #dc2626;
+    --bg-err: #fef2f2;
+    --btn-bg: #c2410c;
+    --btn-hover: #9a3412;
+    --text-main: #1f2937;
+    --text-sub: #6b7280;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 24px 16px;
+}
+
+.the-dk {
+    width: 100%;
+    max-width: 560px;
+    background-color: var(--bg-form);
+    border: 1px solid var(--border-form);
+    border-radius: 12px;
+    padding: 28px 32px;
+    box-shadow: 0 10px 25px rgba(194, 65, 12, 0.08);
+}
+
+.the-dk h1 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--btn-bg);
+    margin-bottom: 4px;
+}
+
+.mo-ta {
+    font-size: 0.9rem;
+    color: var(--text-sub);
+    margin-bottom: 22px;
+}
+
+.nhom-nhap {
+    margin-bottom: 16px;
+}
+
+.nhom-nhap label {
+    display: block;
+    font-size: 0.92rem;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-main);
+}
+
+.nhom-nhap input {
+    width: 100%;
+    padding: 10px 14px;
+    border: 1.5px solid #d1d5db;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    outline: none;
+    transition: border-color 0.2s, background-color 0.2s;
+}
+
+.nhom-nhap input:focus {
+    border-color: var(--btn-bg);
+}
+
+.nhom-nhap input.loi {
+    border: 2px solid var(--color-err);
+    background-color: var(--bg-err);
+}
+
+.nhom-nhap input.ok {
+    border: 2px solid var(--color-ok);
+    background-color: #ffffff;
+}
+
+.tb {
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 18px;
+    font-weight: 500;
+}
+
+.tb.loi {
+    color: var(--color-err);
+}
+
+.tb.ok {
+    color: var(--color-ok);
+}
+
+button[type="submit"] {
+    width: 100%;
+    background-color: var(--btn-bg);
+    color: #ffffff;
+    border: none;
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 8px;
+    transition: background-color 0.2s;
+}
+
+button[type="submit"]:hover {
+    background-color: var(--btn-hover);
+}
+
+@media (max-width: 480px) {
+    .the-dk {
+        padding: 20px 18px;
+    }
+}
