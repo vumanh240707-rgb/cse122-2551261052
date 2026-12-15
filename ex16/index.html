@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 16 - Ứng dụng Quản lý danh sách việc cần làm</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        :root {
+            --primary-purple: #6d28d9;
+            --primary-purple-hover: #5b21b6;
+            --bg-page: #f3f4f6;
+            --bg-card: #ffffff;
+            --border-dashed: #ede9fe;
+            --text-dark: #1f2937;
+            --text-done: #9ca3af;
+            --btn-del-bg: #fde2e2;
+            --btn-del-text: #b91c1c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-dark);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 32px 16px;
+        }
+
+        .ung-dung {
+            width: 100%;
+            max-width: 680px;
+            background-color: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+        }
+
+        header {
+            background-color: var(--primary-purple);
+            color: #ffffff;
+            padding: 18px 24px;
+        }
+
+        header h1 {
+            font-size: 1.45rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        header p {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .thanh-nhap {
+            display: flex;
+            gap: 10px;
+            padding: 18px 24px;
+            border-bottom: 1px solid #f3f4f6;
+        }
+
+        .thanh-nhap input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #d1d5db;
+            border-radius: 8px;
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        .thanh-nhap input:focus {
+            border-color: var(--primary-purple);
+        }
+
+        .thanh-nhap button {
+            background-color: var(--primary-purple);
+            color: #ffffff;
+            border: none;
+            border-radius: 8px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .thanh-nhap button:hover {
+            background-color: var(--primary-purple-hover);
+        }
+
+        #danh-sach-viec {
+            list-style: none;
+            padding: 0 24px;
+        }
+
+        #danh-sach-viec li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            border-bottom: 1px dashed var(--border-dashed);
+            gap: 12px;
+        }
+
+        .noi-dung-viec {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            cursor: pointer;
+        }
+
+        .o-kiem {
+            width: 18px;
+            height: 18px;
+            border: 2px solid #d1d5db;
+            border-radius: 4px;
+            display: inline-block;
+            flex-shrink: 0;
+            position: relative;
+        }
+
+        li.done .o-kiem {
+            background-color: var(--primary-purple);
+            border-color: var(--primary-purple);
+        }
+
+        li.done .o-kiem::after {
+            content: "";
+            position: absolute;
+            left: 5px;
+            top: 1px;
+            width: 4px;
+            height: 9px;
+            border: solid #ffffff;
+            border-width: 0 2px 2px 0;
+            transform: rotate(45deg);
+        }
+
+        .ten-viec {
+            font-size: 0.98rem;
+            color: var(--text-dark);
+            word-break: break-word;
+        }
+
+        li.done .ten-viec {
+            text-decoration: line-through;
+            color: var(--text-done);
+        }
+
+        .nut-xoa {
+            background-color: var(--btn-del-bg);
+            color: var(--btn-del-text);
+            border: none;
+            border-radius: 6px;
+            padding: 5px 12px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .nut-xoa:hover {
+            filter: brightness(0.95);
+        }
+
+        .chan-trang {
+            padding: 16px 24px;
+            font-size: 0.9rem;
+            color: #6b7280;
+            font-style: italic;
+        }
+
+        @media (max-width: 480px) {
+            header, .thanh-nhap, #danh-sach-viec, .chan-trang {
+                padding-left: 16px;
+                padding-right: 16px;
+            }
+            .thanh-nhap {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <article class="ung-dung">
+        <header>
+            <h1>Danh sách việc cần làm</h1>
+            <p>Thêm việc mới, đánh dấu hoàn thành hoặc xoá — tất cả bằng JavaScript</p>
+        </header>
+
+        <form class="thanh-nhap" id="form-them-viec">
+            <input type="text" id="o-nhap-viec" placeholder="Nhập công việc mới..." autocomplete="off">
+            <button type="submit">Thêm</button>
+        </form>
+
+        <ul id="danh-sach-viec"></ul>
+
+        <footer class="chan-trang" id="thong-ke" aria-live="polite">
+            Còn 2 việc chưa hoàn thành
+        </footer>
+    </article>
+
+    <script>
+        let danhSachCongViec = [
+            { id: 1, ten: "Đọc chương HTML5 cơ bản", hoanThanh: true },
+            { id: 2, ten: "Làm bài tập CSS Grid", hoanThanh: false },
+            { id: 3, ten: "Quay video OBS nộp bài", hoanThanh: false }
+        ];
+
+        const formThemViec = document.getElementById("form-them-viec");
+        const oNhapViec = document.getElementById("o-nhap-viec");
+        const danhSachEl = document.getElementById("danh-sach-viec");
+        const thongKeEl = document.getElementById("thong-ke");
+
+        function hienThiDanhSach() {
+            danhSachEl.innerHTML = "";
+
+            danhSachCongViec.forEach((viec) => {
+                const li = document.createElement("li");
+                if (viec.hoanThanh) {
+                    li.classList.add("done");
+                }
+
+                const vungNoiDung = document.createElement("div");
+                vungNoiDung.className = "noi-dung-viec";
+                vungNoiDung.addEventListener("click", () => doiTrangThai(viec.id));
+
+                const oKiem = document.createElement("span");
+                oKiem.className = "o-kiem";
+
+                const tenViec = document.createElement("span");
+                tenViec.className = "ten-viec";
+                tenViec.textContent = viec.ten;
+
+                vungNoiDung.appendChild(oKiem);
+                vungNoiDung.appendChild(tenViec);
+
+                const nutXoa = document.createElement("button");
+                nutXoa.type = "button";
+                nutXoa.className = "nut-xoa";
+                nutXoa.textContent = "Xoá";
+                nutXoa.addEventListener("click", () => xoaCongViec(viec.id));
+
+                li.appendChild(vungNoiDung);
+                li.appendChild(nutXoa);
+                danhSachEl.appendChild(li);
+            });
+
+            const soViecChuaXong = danhSachCongViec.filter((v) => !v.hoanThanh).length;
+            thongKeEl.textContent = `Còn ${soViecChuaXong} việc chưa hoàn thành`;
+        }
+
+        function themCongViec(ten) {
+            const tenSach = ten.trim();
+            if (!tenSach) return;
+            danhSachCongViec.push({
+                id: Date.now(),
+                ten: tenSach,
+                hoanThanh: false
+            });
+            oNhapViec.value = "";
+            hienThiDanhSach();
+        }
+
+        function doiTrangThai(id) {
+            danhSachCongViec = danhSachCongViec.map((v) =>
+                v.id === id ? { ...v, hoanThanh: !v.hoanThanh } : v
+            );
+            hienThiDanhSach();
+        }
+
+        function xoaCongViec(id) {
+            danhSachCongViec = danhSachCongViec.filter((v) => v.id !== id);
+            hienThiDanhSach();
+        }
+
+        formThemViec.addEventListener("submit", (e) => {
+            e.preventDefault();
+            themCongViec(oNhapViec.value);
+        });
+
+        document.addEventListener("DOMContentLoaded", hienThiDanhSach);
+    </script>
+    <script src="js/script.js"></script>
+</body>
+</html>
