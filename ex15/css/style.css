@@ -1,0 +1,121 @@
+:root {
+    --bg-body: #e5e7eb;
+    --bg-calculator: #111827;
+    --bg-screen: #022c22;
+    --text-screen: #4ade80;
+    --btn-num: #25313f;
+    --btn-op: #0d6efd;
+    --btn-clear: #dc2626;
+    --btn-equal: #16a34a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background-color: var(--bg-body);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 16px;
+}
+
+.may-tinh {
+    width: 320px;
+    background-color: var(--bg-calculator);
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.man-hinh {
+    background-color: var(--bg-screen);
+    color: var(--text-screen);
+    font-family: 'Courier New', Courier, monospace;
+    text-align: right;
+    padding: 14px 16px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+    min-height: 86px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+}
+
+.phep-tinh {
+    font-size: 16px;
+    min-height: 22px;
+    opacity: 0.85;
+    word-break: break-all;
+}
+
+.ket-qua {
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 1.2;
+    word-break: break-all;
+}
+
+.ban-phim {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.nut {
+    border: none;
+    border-radius: 10px;
+    padding: 16px 0;
+    font-size: 20px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    transition: filter 0.15s ease, transform 0.1s ease;
+}
+
+.nut:hover {
+    filter: brightness(1.15);
+}
+
+.nut:active {
+    transform: scale(0.96);
+}
+
+.nut-so {
+    background-color: var(--btn-num);
+}
+
+.nut-khong {
+    grid-column: span 2;
+}
+
+.nut-phep-tinh {
+    background-color: var(--btn-op);
+}
+
+.nut-xoa {
+    background-color: var(--btn-clear);
+}
+
+.nut-bang {
+    background-color: var(--btn-equal);
+}
+
+@media (max-width: 360px) {
+    .may-tinh {
+        width: 100%;
+        padding: 14px;
+    }
+    .nut {
+        padding: 14px 0;
+        font-size: 18px;
+    }
+}
+
+
