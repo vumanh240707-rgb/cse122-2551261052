@@ -1,0 +1,117 @@
+:root {
+    --bg-page: #f3f5f8;
+    --bg-clock: #000000;
+    --bg-card: #ffffff;
+    --border-clock: #222222;
+    --color-greeting: #b71c1c;
+    --color-text: #4b5563;
+    --shadow-clock: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: var(--bg-page);
+    color: var(--color-text);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    width: 100%;
+    max-width: 720px;
+}
+
+.clock-panel {
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    padding: 32px 24px;
+    text-align: center;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.clock-box {
+    background-color: var(--bg-clock);
+    border: 3px solid var(--border-clock);
+    border-radius: 14px;
+    padding: 22px 32px;
+    box-shadow: var(--shadow-clock);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 28px;
+    max-width: 100%;
+}
+
+.clock-box img {
+    height: 84px;
+    width: auto;
+    display: block;
+    transition: opacity 0.15s ease;
+}
+
+.blink-off {
+    opacity: 0.15;
+}
+
+.greeting-box h1 {
+    font-size: 2.6rem;
+    font-weight: 700;
+    color: var(--color-greeting);
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    font-family: 'Segoe UI', Arial, sans-serif;
+    font-size: 0.95rem;
+    color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+    .clock-box {
+        padding: 16px 20px;
+        gap: 6px;
+    }
+
+    .clock-box img {
+        height: 60px;
+    }
+
+    .greeting-box h1 {
+        font-size: 2.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .clock-panel {
+        padding: 22px 14px;
+    }
+
+    .clock-box {
+        padding: 12px 14px;
+        gap: 3px;
+        border-radius: 10px;
+    }
+
+    .clock-box img {
+        height: 40px;
+    }
+
+    .greeting-box h1 {
+        font-size: 1.65rem;
+    }
+
+    .subtitle {
+        font-size: 0.85rem;
+    }
+}
