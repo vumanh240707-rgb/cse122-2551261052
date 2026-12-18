@@ -1,3 +1,24 @@
+:root {
+    --club-bg-card: #ffffff;
+    --club-text-main: #212529;
+    --club-border-subtle: rgba(0, 0, 0, 0.12);
+}
+
 .club-card {
     max-width: 720px;
+    width: 100%;
+    background-color: var(--club-bg-card);
+    color: var(--club-text-main);
+    border-color: var(--club-border-subtle);
+}
+
+.club-card textarea.form-control {
+    resize: vertical;
+}
+
+.club-card .radio,
+.club-card .check,
+.club-card .radio + label,
+.club-card .check + label {
+    cursor: pointer;
 }
