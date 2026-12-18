@@ -90,3 +90,37 @@ body {
     color: var(--color-highlight);
     font-weight: 700;
 }
+@media (max-width: 768px) {
+    body {
+        padding: 20px 14px;
+    }
+
+    .trang-dia-danh {
+        padding: 18px;
+    }
+
+    .bo-cuc-hai-cot {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .cot-noi-dung h1 {
+        font-size: 24px;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-page: #121212;
+        --bg-card: #1e1e1e;
+        --bg-content: #25221c;
+        --text-main: #e5e7eb;
+        --text-caption: #9ca3af;
+        --color-title: #e0b93b;
+        --color-border: #f59e0b;
+        --color-highlight: #fbbf24;
+        --shadow-title-1: rgba(0, 0, 0, 0.8);
+        --shadow-title-2: rgba(245, 158, 11, 0.3);
+        --shadow-img: rgba(0, 0, 0, 0.55);
+    }
+}
