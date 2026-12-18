@@ -1,7 +1,11 @@
 :root {
+    --club-bg-page: #f8f9fa;
     --club-bg-card: #ffffff;
+    --club-bg-input: #ffffff;
     --club-text-main: #212529;
+    --club-text-placeholder: #6c757d;
     --club-border-subtle: rgba(0, 0, 0, 0.12);
+    --club-border-input: #ced4da;
 }
 
 .club-card {
@@ -21,4 +25,64 @@
 .club-card .radio + label,
 .club-card .check + label {
     cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .club-card .card-body {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .club-card .card-header {
+        font-size: 1.05rem;
+        padding: 0.875rem 1rem;
+    }
+
+    .club-card .card-body {
+        padding: 1rem;
+    }
+
+    .club-card .text-end {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+        gap: 0.5rem;
+    }
+
+    .club-card .text-end .me-3 {
+        margin-right: 0 !important;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --club-bg-page: #111827;
+        --club-bg-card: #1f2937;
+        --club-bg-input: #111827;
+        --club-text-main: #f3f4f6;
+        --club-text-placeholder: #9ca3af;
+        --club-border-subtle: rgba(255, 255, 255, 0.14);
+        --club-border-input: #374151;
+    }
+
+    body.bg-1 {
+        background-color: var(--club-bg-page) !important;
+        color: var(--club-text-main);
+    }
+
+    .club-card .form-label,
+    .club-card label {
+        color: var(--club-text-main);
+    }
+
+    .club-card .form-control {
+        background-color: var(--club-bg-input);
+        color: var(--club-text-main);
+        border-color: var(--club-border-input);
+    }
+
+    .club-card .form-control::placeholder {
+        color: var(--club-text-placeholder);
+    }
 }
