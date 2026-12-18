@@ -1,0 +1,62 @@
+:root {
+    --bg-page: #f9fafb;
+    --bg-card: #ffffff;
+    --bg-content: #fffdf9;
+    --text-main: #2d2d2d;
+    --text-caption: #555555;
+    --color-title: #C9A227;
+    --color-border: #E07B00;
+    --color-highlight: #B45309;
+    --shadow-title-1: rgba(255, 255, 255, 0.85);
+    --shadow-title-2: rgba(0, 0, 0, 0.25);
+    --shadow-img: rgba(0, 0, 0, 0.18);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    line-height: 1.7;
+    padding: 36px 20px;
+}
+
+.trang-dia-danh {
+    max-width: 920px;
+    margin: 0 auto;
+    background-color: var(--bg-card);
+    padding: 28px;
+    border-radius: 12px;
+}
+
+.bo-cuc-hai-cot {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.cot-anh {
+    width: 100%;
+}
+
+.cot-anh img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 8px 20px var(--shadow-img);
+}
+
+.cot-anh figcaption {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-caption);
+    text-align: center;
+}
