@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài 20 - Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <svg class="svg-bo-loc" aria-hidden="true" focusable="false">
+        <defs>
+            <filter id="song">
+                <feTurbulence type="turbulence" baseFrequency="0.02 0.08" numOctaves="2" result="nhieu"></feTurbulence>
+                <feDisplacementMap in="SourceGraphic" in2="nhieu" scale="14" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+            </filter>
+        </defs>
+    </svg>
+
+    <main class="phong-thi-nghiem">
+        <h1 class="sr-only">Phòng thí nghiệm hiệu ứng ảnh với CSS3 &amp; SVG Filter</h1>
+
+        <section class="khu-trinh-dien" aria-label="Khu vực hiển thị ảnh và chọn hiệu ứng">
+            <figure class="khung-anh">
+                <img id="anh-mau" class="anh-mau fx-gray" src="images/hoahong.gif" alt="Hoa hồng">
+                <figcaption class="chu-anh-kim">Special For You</figcaption>
+            </figure>
+
+            <p id="trang-thai-hieu-ung" class="sr-only" aria-live="polite">Đang áp dụng hiệu ứng: Gray</p>
+
+            <div class="thanh-nut" role="group" aria-label="Danh sách 13 hiệu ứng ảnh">
+                <button type="button" class="nut-hieu-ung active" data-effect="gray" aria-pressed="true">Gray</button>
+                <button type="button" class="nut-hieu-ung" data-effect="xray" aria-pressed="false">Xray</button>
+                <button type="button" class="nut-hieu-ung" data-effect="invert" aria-pressed="false">Invert</button>
+                <button type="button" class="nut-hieu-ung" data-effect="fliph" aria-pressed="false">FlipH</button>
+                <button type="button" class="nut-hieu-ung" data-effect="flipv" aria-pressed="false">FlipV</button>
+                <button type="button" class="nut-hieu-ung" data-effect="glow" aria-pressed="false">Glow</button>
+                <button type="button" class="nut-hieu-ung" data-effect="shadow" aria-pressed="false">Shadow</button>
+                <button type="button" class="nut-hieu-ung" data-effect="bold-shadow" aria-pressed="false">Bold Shadow</button>
+                <button type="button" class="nut-hieu-ung" data-effect="dropshadow" aria-pressed="false">DropShadow</button>
+                <button type="button" class="nut-hieu-ung" data-effect="blur" aria-pressed="false">Blur</button>
+                <button type="button" class="nut-hieu-ung" data-effect="wave" aria-pressed="false">Wave</button>
+                <button type="button" class="nut-hieu-ung" data-effect="mask" aria-pressed="false">Mask</button>
+                <button type="button" class="nut-hieu-ung" data-effect="alpha" aria-pressed="false">Alpha</button>
+            </div>
+        </section>
+    </main>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
