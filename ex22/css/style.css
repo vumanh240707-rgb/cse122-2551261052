@@ -1,0 +1,99 @@
+:root {
+  --nen: #ffffff;
+  --chu: #0f172a;
+  --the: #f1f5f9;
+  --vien: #e2e8f0;
+  --nhan: #2563eb;
+  --nut-cham: #ffffff;
+  --chuyen-canh: 0.3s ease;
+}
+
+body.toi {
+  --nen: #0f172a;
+  --chu: #e2e8f0;
+  --the: #1e293b;
+  --vien: #334155;
+  --nhan: #60a5fa;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  background-color: var(--nen);
+  color: var(--chu);
+  transition: background-color var(--chuyen-canh), color var(--chuyen-canh);
+}
+
+.khung-trang {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 32px 24px 40px;
+}
+
+.thanh-dau {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.thanh-dau h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--chu);
+  transition: color var(--chuyen-canh);
+}
+
+.danh-sach-the {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.the {
+  background-color: var(--the);
+  border: 1px solid var(--vien);
+  border-radius: 12px;
+  padding: 20px 24px;
+  transition: background-color var(--chuyen-canh), border-color var(--chuyen-canh);
+}
+
+.the h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--nhan);
+  margin-bottom: 8px;
+  transition: color var(--chuyen-canh);
+}
+
+.the p {
+  font-size: 0.95rem;
+  color: var(--chu);
+  transition: color var(--chuyen-canh);
+}
+
+.the code {
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 0.92em;
+}
+
+.chan-trang {
+  margin-top: 20px;
+}
+
+.trang-thai {
+  font-size: 0.85rem;
+  color: var(--chu);
+  opacity: 0.78;
+  transition: color var(--chuyen-canh);
+}
