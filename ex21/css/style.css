@@ -42,6 +42,12 @@ body {
     border: 0;
 }
 
+a:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
 .portal-layout {
     display: grid;
     min-height: 100vh;
@@ -208,4 +214,98 @@ body {
     height: auto;
     border: 1px solid var(--color-border);
     border-radius: 6px;
+}
+
+@media (max-width: 768px) {
+    .portal-layout {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto 1fr auto;
+        grid-template-areas:
+            "banner"
+            "menu"
+            "main"
+            "qc";
+    }
+
+    .side-menu {
+        padding: 4px 12px;
+    }
+
+    .menu-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 8px;
+    }
+
+    .menu-item {
+        border-bottom: 0;
+    }
+
+    .menu-link {
+        padding: 8px 12px;
+        border-radius: 4px;
+    }
+
+    .menu-link:hover,
+    .menu-link.is-active {
+        padding-left: 12px;
+    }
+
+    .main-content {
+        padding: 18px 16px;
+    }
+
+    .ad-sidebar {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 16px 20px;
+        border-top: 1px solid var(--color-border);
+    }
+}
+
+@media (max-width: 480px) {
+    .site-banner {
+        padding: 12px 14px;
+        gap: 10px;
+    }
+
+    .site-title {
+        font-size: 1.1rem;
+    }
+
+    .menu-list {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .menu-item {
+        border-bottom: 1px solid var(--color-menu-divider);
+    }
+
+    .menu-item:last-child {
+        border-bottom: 0;
+    }
+
+    .exercise-card {
+        padding: 16px 14px 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .menu-link {
+        transition: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --color-page-bg: #16181D;
+        --color-surface: #1F232B;
+        --color-text: #F1F3F5;
+        --color-heading: #EF5350;
+        --color-subnav-bg: #5C4710;
+        --color-subnav-text: #FFF8E1;
+        --color-border: #343A46;
+    }
 }
