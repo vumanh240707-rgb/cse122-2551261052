@@ -1,4 +1,32 @@
+:root {
+    --travel-card-bg: #ffffff;
+    --travel-card-border: rgba(0, 0, 0, 0.12);
+    --travel-accordion-bg: #ffffff;
+    --travel-dialog-max-width: 520px;
+}
+
+.card {
+    background-color: var(--travel-card-bg);
+    border-color: var(--travel-card-border);
+    overflow: hidden;
+}
+
 .card-img-top {
+    width: 100%;
     height: 175px;
     object-fit: cover;
+    display: block;
+}
+
+.accordion {
+    background-color: var(--travel-accordion-bg);
+}
+
+.accordion-header {
+    cursor: pointer;
+}
+
+.dialog {
+    max-width: var(--travel-dialog-max-width);
+    width: calc(100% - 2rem);
 }
