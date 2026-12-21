@@ -1,8 +1,10 @@
 :root {
+    --tour-bg-page: #f8f9fa;
     --tour-container-max-width: 900px;
     --tour-carousel-height: 360px;
     --tour-tab-bg: #ffffff;
     --tour-tab-border: rgba(0, 0, 0, 0.12);
+    --tour-text-main: #212529;
     --tour-focus-ring: rgba(13, 110, 253, 0.35);
 }
 
@@ -31,4 +33,81 @@
     background-color: var(--tour-tab-bg);
     border-color: var(--tour-tab-border);
     line-height: 1.65;
+}
+
+@media (max-width: 768px) {
+    #trinh .carousel-item img {
+        height: 280px;
+    }
+
+    #trinh .carousel-item .position-absolute {
+        min-width: 220px;
+        padding: 0.5rem 1rem !important;
+    }
+}
+
+@media (max-width: 480px) {
+    body.py-7 {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+
+    #trinh .carousel-item img {
+        height: 220px;
+    }
+
+    #trinh .carousel-item .position-absolute {
+        min-width: 0;
+        width: calc(100% - 1.5rem);
+        margin-bottom: 2.25rem !important;
+        padding: 0.45rem 0.75rem !important;
+    }
+
+    #trinh .carousel-item .position-absolute h5 {
+        font-size: 1rem;
+        margin-bottom: 0.2rem;
+    }
+
+    #trinh .carousel-item .position-absolute p {
+        font-size: 0.85rem;
+    }
+
+    .nav-pills {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.25rem;
+    }
+
+    .tab-content {
+        padding: 1rem !important;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #trinh,
+    #trinh .carousel-inner,
+    .tab-pane {
+        scroll-behavior: auto;
+        transition: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --tour-bg-page: #111827;
+        --tour-tab-bg: #1f2937;
+        --tour-tab-border: rgba(255, 255, 255, 0.14);
+        --tour-text-main: #f3f4f6;
+    }
+
+    body.bg-1 {
+        background-color: var(--tour-bg-page) !important;
+        color: var(--tour-text-main);
+    }
+
+    .tab-content {
+        background-color: var(--tour-tab-bg) !important;
+        color: var(--tour-text-main);
+        border-color: var(--tour-tab-border) !important;
+    }
 }
