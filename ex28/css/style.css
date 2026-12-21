@@ -1,3 +1,21 @@
+:root {
+    --tour-container-max-width: 900px;
+    --tour-carousel-height: 360px;
+    --tour-tab-bg: #ffffff;
+    --tour-tab-border: rgba(0, 0, 0, 0.12);
+}
+
 .container {
     max-width: 900px;
+}
+
+#trinh .carousel-item img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+}
+
+.tab-content {
+    background-color: var(--tour-tab-bg);
+    border-color: var(--tour-tab-border);
 }
