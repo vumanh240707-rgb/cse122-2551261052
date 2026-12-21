@@ -97,3 +97,107 @@ body {
   opacity: 0.78;
   transition: color var(--chuyen-canh);
 }
+.cong-gat {
+  position: relative;
+  width: 64px;
+  height: 32px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background-color: var(--vien);
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--chuyen-canh);
+}
+
+.cong-gat::after {
+  content: "";
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--nut-cham);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.25);
+  transition: transform var(--chuyen-canh);
+}
+
+body.toi .cong-gat {
+  background-color: var(--nhan);
+}
+
+body.toi .cong-gat::after {
+  transform: translateX(32px);
+}
+
+.cong-gat:focus-visible {
+  outline: 3px solid var(--nhan);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 768px) {
+  .khung-trang {
+    padding: 24px 18px 32px;
+  }
+
+  .thanh-dau h1 {
+    font-size: 1.35rem;
+  }
+
+  .the {
+    padding: 18px 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .khung-trang {
+    padding: 20px 14px 28px;
+  }
+
+  .thanh-dau {
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .thanh-dau h1 {
+    font-size: 1.2rem;
+  }
+
+  .the {
+    padding: 16px;
+  }
+
+  .the h3 {
+    font-size: 1rem;
+  }
+
+  .the p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .thanh-dau h1,
+  .the,
+  .the h3,
+  .the p,
+  .trang-thai,
+  .cong-gat,
+  .cong-gat::after {
+    transition: none;
+  }
+}
