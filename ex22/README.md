@@ -17,7 +17,7 @@ ex22/
 
 ## Installation
 ```bash
-git clone [https://github.com/vumanh240707-rgb/cse122-2551261052.git](https://github.com/vumanh240707-rgb/cse122-2551261052.git)
+git clone https://github.com/vumanh240707-rgb/cse122-2551261052.git
 cd cse122-2551261052/ex22
 ```
 
