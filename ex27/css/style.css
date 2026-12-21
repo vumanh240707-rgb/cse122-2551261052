@@ -1,8 +1,12 @@
 :root {
+    --travel-bg-page: #f8f9fa;
     --travel-card-bg: #ffffff;
     --travel-card-border: rgba(0, 0, 0, 0.12);
+    --travel-text-main: #212529;
+    --travel-text-muted: #6c757d;
     --travel-accordion-bg: #ffffff;
     --travel-dialog-max-width: 520px;
+    --travel-focus-ring: rgba(220, 53, 69, 0.4);
 }
 
 .card {
@@ -30,6 +34,13 @@
     cursor: pointer;
 }
 
+.accordion-header:focus-visible,
+.card button:focus-visible,
+.dialog button:focus-visible {
+    outline: 3px solid var(--travel-focus-ring);
+    outline-offset: 2px;
+}
+
 .dialog {
     max-width: var(--travel-dialog-max-width);
     width: calc(100% - 2rem);
@@ -37,4 +48,54 @@
 
 .dialog-body {
     line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .card-img-top {
+        height: 165px;
+    }
+
+    .accordion-body {
+        font-size: 0.95rem;
+    }
+}
+
+@media (max-width: 480px) {
+    body.py-7 {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .card-img-top {
+        height: 160px;
+    }
+
+    .dialog {
+        width: calc(100% - 1.25rem);
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --travel-bg-page: #111827;
+        --travel-card-bg: #1f2937;
+        --travel-card-border: rgba(255, 255, 255, 0.14);
+        --travel-text-main: #f3f4f6;
+        --travel-text-muted: #9ca3af;
+        --travel-accordion-bg: #1f2937;
+    }
+
+    body.bg-1 {
+        background-color: var(--travel-bg-page) !important;
+        color: var(--travel-text-main);
+    }
+
+    .card-title,
+    .accordion-body {
+        color: var(--travel-text-main);
+    }
+
+    .card-text.fg-3 {
+        color: var(--travel-text-muted) !important;
+    }
 }
