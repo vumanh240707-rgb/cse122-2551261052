@@ -58,6 +58,7 @@ body {
     overflow: hidden;
     background-color: var(--card-bg);
     box-shadow: 0 8px 20px var(--card-shadow);
+    cursor: pointer;
 }
 
 .o-anh img {
@@ -65,4 +66,28 @@ body {
     height: 180px;
     object-fit: cover;
     display: block;
+    transition: transform 0.4s ease;
+}
+
+.o-anh:hover img,
+.o-anh:focus-within img {
+    transform: scale(1.12);
+}
+
+.lop-phu {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 28px 14px 12px;
+    background: linear-gradient(to top, var(--overlay-end), var(--overlay-start));
+    color: var(--overlay-text);
+    font-size: 0.92rem;
+    font-weight: 600;
+    transition: padding-bottom 0.3s ease;
+}
+
+.o-anh:hover .lop-phu,
+.o-anh:focus-within .lop-phu {
+    padding-bottom: 16px;
 }
