@@ -1,3 +1,22 @@
+:root {
+    --grade-bg-page: #f8f9fa;
+    --grade-card-bg: #ffffff;
+    --grade-border: rgba(0, 0, 0, 0.12);
+    --grade-text-main: #212529;
+    --grade-focus-ring: rgba(13, 110, 253, 0.35);
+}
+
 .grade-card {
     max-width: 960px;
+    background-color: var(--grade-card-bg);
+    border-color: var(--grade-border);
+}
+
+.grade-card .table {
+    margin-bottom: 0;
+}
+
+.grade-card .table th,
+.grade-card .table td {
+    white-space: nowrap;
 }
