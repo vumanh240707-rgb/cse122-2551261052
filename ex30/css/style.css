@@ -1,7 +1,26 @@
+:root {
+    --admin-bg-page: #f8f9fa;
+    --admin-card-bg: #ffffff;
+    --admin-text-main: #212529;
+    --admin-border: rgba(0, 0, 0, 0.08);
+    --admin-nav-hover: rgba(255, 255, 255, 0.12);
+    --admin-focus-ring: rgba(13, 110, 253, 0.4);
+}
+
 .sidebar {
     width: 230px;
+    flex-shrink: 0;
+}
+
+.admin-main {
+    min-width: 0;
 }
 
 .progress {
     --bs-progress-height: 6px;
+}
+
+.kpi-card,
+.progress-card {
+    background-color: var(--admin-card-bg);
 }
