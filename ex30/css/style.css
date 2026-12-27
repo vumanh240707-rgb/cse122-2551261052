@@ -4,12 +4,22 @@
     --admin-text-main: #212529;
     --admin-border: rgba(0, 0, 0, 0.08);
     --admin-nav-hover: rgba(255, 255, 255, 0.12);
+    --admin-list-hover: rgba(13, 110, 253, 0.04);
     --admin-focus-ring: rgba(13, 110, 253, 0.4);
 }
 
 .sidebar {
     width: 230px;
     flex-shrink: 0;
+}
+
+.sidebar .nav-link {
+    transition: background-color 0.2s ease, opacity 0.2s ease;
+}
+
+.sidebar .nav-link:not(.active):hover {
+    background-color: var(--admin-nav-hover);
+    opacity: 1;
 }
 
 .admin-main {
@@ -23,4 +33,18 @@
 .kpi-card,
 .progress-card {
     background-color: var(--admin-card-bg);
+}
+
+.kpi-card .card-body {
+    gap: 0.35rem;
+}
+
+.progress-card .list-group-item {
+    padding-top: 0.85rem;
+    padding-bottom: 0.85rem;
+    transition: background-color 0.2s ease;
+}
+
+.progress-card .list-group-item:hover {
+    background-color: var(--admin-list-hover);
 }
