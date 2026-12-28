@@ -20,3 +20,55 @@
 .grade-card .table td {
     white-space: nowrap;
 }
+
+.pagination .page-link:focus-visible {
+    outline: 3px solid var(--grade-focus-ring);
+    outline-offset: 2px;
+}
+
+@media (max-width: 768px) {
+    .grade-card .card-body {
+        padding: 1.25rem;
+    }
+
+    .grade-header {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .grade-page {
+        padding-top: 1.25rem;
+        padding-bottom: 1.25rem;
+    }
+
+    .grade-card .card-body {
+        padding: 1rem;
+    }
+
+    .grade-header h4 {
+        font-size: 1.15rem;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --grade-bg-page: #111827;
+        --grade-card-bg: #1f2937;
+        --grade-border: rgba(255, 255, 255, 0.14);
+        --grade-text-main: #f3f4f6;
+        --grade-focus-ring: rgba(96, 165, 250, 0.5);
+    }
+
+    .grade-page {
+        background-color: var(--grade-bg-page);
+        color: var(--grade-text-main);
+    }
+
+    .grade-card {
+        background-color: var(--grade-card-bg);
+        color: var(--grade-text-main);
+        border-color: var(--grade-border);
+    }
+}
