@@ -22,6 +22,12 @@
     opacity: 1;
 }
 
+.sidebar .nav-link:focus-visible,
+.admin-topbar button:focus-visible {
+    outline: 3px solid var(--admin-focus-ring);
+    outline-offset: 2px;
+}
+
 .admin-main {
     min-width: 0;
 }
@@ -47,4 +53,86 @@
 
 .progress-card .list-group-item:hover {
     background-color: var(--admin-list-hover);
+}
+
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .sidebar .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        margin-top: 1rem;
+    }
+
+    .sidebar .nav-item {
+        flex: 1 1 auto;
+    }
+
+    .sidebar .nav-link {
+        justify-content: center;
+    }
+
+    .admin-main {
+        padding: 1.25rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .admin-main {
+        padding: 1rem;
+    }
+
+    .admin-topbar {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin-bottom: 1.25rem;
+    }
+
+    .admin-topbar h3 {
+        font-size: 1.25rem;
+    }
+
+    .progress-card .list-group-item {
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sidebar .nav-link,
+    .progress-card .list-group-item {
+        transition: none;
+    }
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --admin-bg-page: #111827;
+        --admin-card-bg: #1f2937;
+        --admin-text-main: #f3f4f6;
+        --admin-border: rgba(255, 255, 255, 0.12);
+        --admin-list-hover: rgba(255, 255, 255, 0.05);
+        --admin-focus-ring: rgba(96, 165, 250, 0.5);
+    }
+
+    .admin-page {
+        background-color: var(--admin-bg-page);
+        color: var(--admin-text-main);
+    }
+
+    .kpi-card,
+    .progress-card,
+    .progress-card .card-header,
+    .progress-card .list-group-item {
+        background-color: var(--admin-card-bg);
+        color: var(--admin-text-main);
+        border-color: var(--admin-border);
+    }
 }
